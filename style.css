@@ -459,16 +459,42 @@ footer.ft .fli{gap:.2rem}
 @media(max-width:560px){.cs .btns{flex-direction:column;align-items:stretch}.cs .btns .btn{justify-content:center}}
 
 /* package */
-.pack{background:#D4FF3A;color:#0A0A0A}
+.pack{background:var(--bg)}
+.pey{margin:0 0 .9rem;font:600 .85rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+[lang=ar] .pey{letter-spacing:0;text-transform:none;font-size:.95rem}
 .pack h2{margin:0;font:400 clamp(2rem,5.5vw,4rem)/1.1 var(--fd);letter-spacing:-.02em;max-inline-size:20ch;text-transform:none}
 [lang=ar] .pack h2{font-family:var(--fb);font-weight:600;line-height:1.3;letter-spacing:0;max-inline-size:none}
-.pks{margin:.9rem 0 0;font-size:clamp(1rem,1.6vw,1.2rem);color:#2A2E12;max-inline-size:52ch}
-.pkl{list-style:none;margin:clamp(1.75rem,4vw,2.75rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 2rem}
-.pkl li{display:flex;align-items:center;gap:.8rem;padding-block:.85rem;border-bottom:1px solid rgba(10,10,10,.22);font-size:clamp(1rem,1.5vw,1.125rem);font-weight:500;line-height:1.4}
-.pk{flex:none;display:grid;place-items:center;inline-size:1.625rem;block-size:1.625rem;border-radius:6px;background:#0A0A0A;color:#D4FF3A}
-.pk svg{inline-size:1rem;block-size:1rem}
-@media(max-width:900px){.pkl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.pkl{grid-template-columns:1fr;gap:0}}
+.pks{margin:.9rem 0 0;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--mut);max-inline-size:56ch}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(1rem,2.5vw,1.75rem);margin-top:clamp(1.75rem,4vw,2.75rem);align-items:start}
+.pcard{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(1.25rem,3vw,2.25rem);min-block-size:30rem;display:flex;flex-direction:column}
+.ppb{block-size:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:1.5rem}
+.ppb i{display:block;block-size:100%;inline-size:var(--p,20%);background:var(--ink);border-radius:4px;transition:inline-size .5s var(--ease)}
+.pbody{display:flex;flex-direction:column;flex:1;gap:1rem}
+.pst{margin:0;font-size:.9rem;font-weight:600;color:var(--mut)}
+.pbody h3{margin:0;font:600 clamp(1.4rem,2.6vw,2rem)/1.3 var(--fb);letter-spacing:-.01em}
+.psd{margin:0;color:var(--mut);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.8;max-inline-size:62ch}
+.pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;margin-top:.5rem}
+.pcols h4{margin:0 0 .5rem;font:600 .85rem/1.2 var(--fb);color:var(--mut)}
+.pkl{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.pkl li{display:flex;align-items:flex-start;gap:.7rem;font-size:1rem;font-weight:500;line-height:1.5}
+.pk{flex:none;display:grid;place-items:center;inline-size:1.5rem;block-size:1.5rem;border-radius:8px;background:var(--lem);color:var(--on-lem);margin-top:.1rem}
+.pk svg{inline-size:.95rem;block-size:.95rem}
+.pso{margin:.25rem 0 0;padding:1rem 1.15rem;border-radius:16px;background:var(--bg);border:1px solid var(--line);line-height:1.7}
+.pso b{font-weight:700}
+.pnx{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;min-block-size:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem/1 var(--fb);cursor:pointer;transition:background .2s,border-color .2s}
+.pnx:hover{border-color:var(--ink)}
+.pnx:focus-visible,.ptl button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ptl{display:grid;gap:.75rem}
+.ptl button{display:flex;align-items:center;gap:1rem;inline-size:100%;min-block-size:72px;padding:.9rem 1.1rem;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.ptl button:hover{border-color:var(--ink)}
+.ptl button.on{background:var(--lem);color:var(--on-lem);border-color:var(--lem)}
+.pic{flex:none;display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:14px;background:rgba(128,128,120,.16)}
+.on .pic{background:rgba(10,10,10,.12)}
+.pic svg{inline-size:22px;block-size:22px}
+.ptx{display:grid;gap:.15rem;font-weight:600;font-size:1.02rem;line-height:1.35}
+.ptx small{font-size:.8rem;font-weight:600;opacity:.65;letter-spacing:.05em}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.ptl{display:flex;overflow-x:auto;gap:.6rem;padding-block-end:.4rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.ptl button{inline-size:auto;flex:none;min-block-size:60px;scroll-snap-align:start;padding:.7rem 1rem}.pcard{min-block-size:0}}
+@media(max-width:560px){.pcols{grid-template-columns:1fr}.ptx small{display:none}.pic{inline-size:38px;block-size:38px}}
 
 /* v8: strip text uses plain theme ink (no background-clip trick, which kept the light-mode colour on some phones after switching theme) */
 .ind li,[data-theme=dark] .ind li{color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;-webkit-background-clip:border-box;background-clip:border-box}
@@ -482,3 +508,4 @@ footer.ft .fli{gap:.2rem}
 .ctab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-theme=dark] .ctab:focus-visible{outline-color:var(--lem)}
 @media(max-width:640px){.ctab{inline-size:100%}}
+:root:not([data-theme=dark]) .pack{--mut:#55554F}

@@ -62,9 +62,69 @@ function testi(){var tr=h("ul",{class:"tr",id:"tr",dir:"ltr",tabindex:"0","aria-
  pv.onclick=function(){slide(-1)};nx.onclick=function(){slide(1)};
  return h("section",{id:"testimonials"},[h("div",{class:"wrap"},[h("div",{class:"sh"},[h("h2",{text:X("آراء العملاء","Testimonials")})]),tr,
   h("div",{class:"tctl"},[h("div",{class:"arr",dir:"ltr"},[pv,nx]),null])])])}
-function pack(){var I=[["بحث المستخدم","User research"],["تجربة المستخدم UX","User experience (UX)"],["كتابة تجربة المستخدم UX Writing","UX writing"],["تصميم الواجهات UI","Interface design (UI)"],["متجاوب مع كل الأجهزة","Responsive on every device"],["نموذج تفاعلي وحركة موشن","Interactive prototype and motion"],["البرمجة والتطوير","Development"],["الاختبار","Testing"],["SEO وAEO","SEO and AEO"],["عربي وإنجليزي، فاتح وداكن","Arabic and English, light and dark"]],N="http://www.w3.org/2000/svg";
+function pack(){
+ var S=[
+  {i:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5",t:["فهم الفكرة والهدف","Understand the idea and goal"],
+   h:["نفهم مشروعك وجمهورك والمنافسين","We study your business, audience and competitors"],
+   d:["نبدأ بجلسة سريعة على واتساب أو مكالمة، نحدد فيها هدف الموقع وأهم رسالة لازم توصل للزائر من أول ثانية.","We start with a quick WhatsApp chat or call to set the site's goal and the one message a visitor must get in the first second."],
+   w:[["تحديد أهداف المشروع ومؤشرات النجاح","Define project goals and success metrics"],["تحليل المواقع المنافسة ونقاط التميز","Analyze competitor sites and where you can stand out"],["خطة زمنية واضحة للتسليم","A clear delivery timeline"]],
+   c:[["نبذة عن نشاطك وخدماتك وعملائك","A short brief on your business, services and clients"],["روابط مواقع بتعجبك ومواقع منافسة","Links to sites you like and to competitors"]],
+   o:["ملخص مشروع مكتوب توافق عليه قبل ما نكمل","A written project brief you approve before we move on"]},
+  {i:"M4 5h16v14H4zM4 10h16M10 10v9",t:["تخطيط تجربة المستخدم UX","Plan the user experience (UX)"],
+   h:["نرسم رحلة الزائر من أول زيارة لحد التواصل","We map the visitor's path from first visit to contact"],
+   d:["نرتب الصفحات والمحتوى بحيث الزائر يوصل لللي عايزه في أقل خطوات، ونكتب النصوص بلغة عميلك.","We organize pages and content so visitors reach what they need in the fewest steps, and write the copy in your customer's language."],
+   w:[["خريطة الموقع وترتيب الصفحات","Site map and page order"],["رحلة المستخدم وتخطيط كل صفحة (Wireframe)","User flow and a wireframe for every page"],["كتابة نصوص الموقع UX Writing","UX writing for every screen"]],
+   c:[["خدماتك أو منتجاتك مرتبة حسب الأهم","Your services or products, ordered by importance"],["الأسئلة اللي عملاءك بيسألوها دايمًا","The questions your customers keep asking"]],
+   o:["هيكل كامل للموقع تراجعه قبل أي تصميم","A complete site structure you review before any design"]},
+  {i:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",t:["تصميم الواجهة البصرية UI","Design the interface (UI)"],
+   h:["نحوّل الهيكل لتصميم يشبه علامتك","We turn the structure into a design that feels like your brand"],
+   d:["نختار الألوان والخطوط والحركة، ونصمم الصفحات للديسكتوب والتابلت والموبايل، وتجرب بروتوتايب تفاعلي قبل البرمجة.","We pick colors, type and motion, design every page for desktop, tablet and mobile, and you try an interactive prototype before any code."],
+   w:[["هوية بصرية للموقع: ألوان وخطوط ومكونات","A visual system: colors, type and components"],["تصميم الصفحات لكل الأجهزة، عربي وإنجليزي، فاتح وداكن","Page designs for every device, Arabic and English, light and dark"],["بروتوتايب تفاعلي وحركة موشن","An interactive prototype with motion"]],
+   c:[["الشعار والألوان لو موجودة","Your logo and colors, if you have them"],["صور وأعمال حقيقية من شغلك","Real photos and work samples"],["ملاحظاتك على التصميم (جولة تعديل)","Your feedback on the design (a revision round)"]],
+   o:["تصميم نهائي معتمد منك وجاهز للبرمجة","A final design you approve, ready for development"]},
+  {i:"M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14",t:["البرمجة والتطوير","Development"],
+   h:["نبني الموقع بكود نضيف وخفيف وآمن","We build the site with clean, light, secure code"],
+   d:["نحوّل التصميم لموقع شغال، سريع وآمن ومتجاوب مع كل الشاشات، مع تهيئة SEO وAEO من الأساس.","We turn the design into a working site that is fast, secure and responsive, with SEO and AEO built in from the start."],
+   w:[["برمجة نظيفة وخفيفة ومتجاوبة","Clean, light, responsive code"],["تبديل اللغة والوضع الفاتح والداكن","Language and light/dark mode switching"],["تهيئة محركات البحث SEO وAEO","SEO and AEO setup"]],
+   c:[["الدومين والاستضافة، أو نساعدك تختار","Your domain and hosting, or we help you choose"],["المحتوى النهائي لو اتغير","The final content, if anything changed"]],
+   o:["نسخة تجريبية على رابط خاص تقدر تتصفحها","A staging version on a private link you can browse"]},
+  {i:"M22 2L11 13M22 2l-7 20-4-9-9-4z",t:["الاختبار والإطلاق","Test and launch"],
+   h:["نختبر كل شيء، وبعدها نطلق","We test everything, then we launch"],
+   d:["نجرب الموقع على الأجهزة والمتصفحات، ونراجع السرعة والأمان، ونعدل ملاحظاتك، وبعدها نربط الدومين وننشر.","We test across devices and browsers, check speed and security, apply your final notes, then connect the domain and go live."],
+   w:[["اختبار على الأجهزة والمتصفحات","Testing across devices and browsers"],["مراجعة السرعة والأمان","Speed and security review"],["ربط الدومين والنشر والتسليم","Domain connection, launch and handover"]],
+   c:[["مراجعة النسخة التجريبية وملاحظاتك الأخيرة","Your review of the staging version and last notes"],["موافقتك على الإطلاق","Your go-ahead to launch"]],
+   o:["موقع شغال على دومينك وكل ملفاته في إيدك","A live site on your domain, with every file handed over"]}
+ ],cur=0,N="http://www.w3.org/2000/svg",
+ tabs=[],cardC=null;
+ function ico(d){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return s}
  function ck(){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d","M5 12.5l4.5 4.5L19 7.5");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","3");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return h("span",{class:"pk","aria-hidden":"true"},[s])}
- return h("section",{class:"pack",id:"package","aria-labelledby":"pkh"},[h("div",{class:"wrap"},[h("h2",{id:"pkh",text:X("حل كامل للموقع، كله في الباكدج","A complete website solution, all in the package")}),h("p",{class:"pks",text:X("كل بند هنا مشمول في الباكدج، مش إضافات.","Every item here is included in the package, not an add-on.")}),h("ul",{class:"pkl"},I.map(function(t){return h("li",{},[ck(),h("span",{text:X(t[0],t[1])})])}))])])}
+ function list(a,cls){return h("ul",{class:cls},a.map(function(t){return h("li",null,[ck(),h("span",{text:X(t[0],t[1])})])}))}
+ function fill(){var s=S[cur],last=cur===S.length-1;
+  while(cardC.firstChild)cardC.removeChild(cardC.firstChild);
+  [h("p",{class:"pst",text:X("المرحلة ","Step ")+(cur+1)+X(" من "," of ")+S.length}),
+   h("h3",{id:"ps-h",text:X(s.h[0],s.h[1])}),h("p",{class:"psd",text:X(s.d[0],s.d[1])}),
+   h("div",{class:"pcols"},[
+    h("div",null,[h("h4",{text:X("اللي هيحصل","What happens")}),list(s.w,"pkl")]),
+    h("div",null,[h("h4",{text:X("المطلوب منك","What I need from you")}),list(s.c,"pkl")])]),
+   h("p",{class:"pso"},[h("b",{text:X("الناتج: ","You get: ")}),h("span",{text:X(s.o[0],s.o[1])})])
+  ].forEach(function(n){cardC.appendChild(n)});
+  var nb=h("button",{type:"button",class:"pnx"},[h("span",{text:last?X("ابدأ من الأول","Back to step 1"):X("المرحلة التالية","Next step")}),h("i",{"aria-hidden":"true",text:L==="ar"?"\u2190":"\u2192"})]);
+  nb.onclick=function(){go(last?0:cur+1,true)};cardC.appendChild(nb)}
+ function go(n,focus){cur=n;tabs.forEach(function(b,i){var on=i===n;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;b.classList.toggle("on",on)});
+  bar.style.setProperty("--p",((n+1)/S.length*100)+"%");fill();if(focus)tabs[n].focus({preventScroll:true})}
+ var bar=h("div",{class:"ppb","aria-hidden":"true"},[h("i")]);
+ cardC=h("div",{id:"pcard",class:"pbody",role:"tabpanel","aria-live":"polite"});
+ var tl=h("div",{class:"ptl",role:"tablist","aria-label":X("مراحل العمل","Work stages"),"aria-orientation":"vertical"},S.map(function(s,i){
+  var b=h("button",{type:"button",role:"tab",id:"pt"+i,"aria-controls":"pcard","aria-selected":"false"},[h("span",{class:"pic","aria-hidden":"true"},[ico(s.i)]),h("span",{class:"ptx"},[h("small",{text:"0"+(i+1)}),h("span",{text:X(s.t[0],s.t[1])})])]);
+  b.onclick=function(){go(i,false)};
+  b.onkeydown=function(e){var k=e.key,d=0;if(k==="ArrowDown"||k==="ArrowRight")d=1;else if(k==="ArrowUp"||k==="ArrowLeft")d=-1;else if(k==="Home")d=-cur;else if(k==="End")d=S.length-1-cur;else return;e.preventDefault();var n=Math.max(0,Math.min(S.length-1,cur+d));if(k==="ArrowRight"||k==="ArrowLeft"){n=Math.max(0,Math.min(S.length-1,cur+(L==="ar"?-d:d)))}go(n,true)};
+  tabs.push(b);return b}));
+ var sec=h("section",{class:"pack",id:"package","aria-labelledby":"pkh"},[h("div",{class:"wrap"},[
+  h("p",{class:"pey",text:X("منهجية العمل","How I work")}),
+  h("h2",{id:"pkh",text:X("كل مرحلة بتتحرك بوضوح وهدوء","Every stage moves with clarity and calm")}),
+  h("p",{class:"pks",text:X("خمس مراحل واضحة، وفي كل مرحلة تعرف إيه اللي هيحصل وإيه المطلوب منك.","Five clear stages. In each one you know what happens and what is needed from you.")}),
+  h("div",{class:"pgrid rv"},[tl,h("div",{class:"pcard"},[bar,cardC])])])]);
+ go(0,false);return sec}
 function numbers(){function stat(n,line,src){return h("div",{class:"stt"},[h("b",{text:n,dir:"ltr"}),h("p",{text:line}),h("small",{text:src,dir:"ltr"})])}
  return h("section",{id:"numbers",class:"numbers"},[h("div",{class:"wrap"},[h("div",{class:"stats rv"},[stat("50ms",X("هو كل اللي الزائر محتاجه عشان يحكم على شكل موقعك.","is all a visitor needs to judge how your website looks."),"Lindgaard et al. \u00B7 Carleton University \u00B7 2006"),stat("+8.4%",X("تحويل أعلى في المتاجر لما سرعة الموبايل تتحسن 0.1 ثانية بس.","higher retail conversion from just a 0.1s faster mobile site."),"Deloitte \u00D7 Google \u00B7 Milliseconds Make Millions")]),h("div",{class:"ctarow rv"},[ext(CAL,"ctab",[h("span",{text:X("اطلق موقعك الآن","Create your website now")}),h("i",{"aria-hidden":"true",text:"\u2197"})])])])])}
 function blogHome(){if(!window.BlogUI)return null;var cards=BlogUI.all.slice(0,3);
