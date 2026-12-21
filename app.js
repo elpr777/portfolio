@@ -5,7 +5,7 @@ var CASE="https://claude.ai/artifact/YUQPpFho1Q2UrYBQy7a9yv";
 function X(a,e){return L==="ar"?a:e}function P(o){return o[L]}
 function h(t,a,k){var e=document.createElement(t);if(a)for(var n in a){var v=a[n];if(v==null)continue;if(n==="text")e.textContent=v;else if(n==="class")e.className=v;else e.setAttribute(n,v)}
 (k||[]).forEach(function(c){if(c!=null&&c!==false)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
-function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"&&(x.hostname==="claude.ai"||x.hostname==="wa.me"||x.hostname==="calendar.google.com"||x.hostname==="www.linkedin.com")?x.href:null}catch(e){return null}}
+function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"&&(x.hostname==="claude.ai"||x.hostname==="wa.me"||x.hostname==="calendar.google.com"||x.hostname==="calendar.app.google"||x.hostname==="www.linkedin.com")?x.href:null}catch(e){return null}}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ext(href,cls,kids){var u=safeUrl(href);return h("a",{href:u||"#",target:"_blank",rel:"noopener noreferrer",class:cls},kids)}
 var pv,pvImg,pvTag,raf=0,tx=0,ty=0,cx=-999,cy=-999;
@@ -18,12 +18,12 @@ function header(){
  t.children[1].onclick=function(){TH=TH==="dark"?"light":"dark";save("ms2_theme",TH);root.dataset.theme=TH;render()};
  return h("header",{class:"top"+(location.hash.indexOf("#/p/")===0||location.hash.indexOf("#/blog")===0?"":" fx over")},[h("div",{class:"wrap"},[
   h("a",{href:"#/",class:"logo"},[h("img",{class:"me",src:"img/me.webp",alt:"",width:"40",height:"40"}),h("span",{text:X("محمد سيد","Muhammad Sayed")})]),
-  h("nav",{"aria-label":X("التنقل","Main")},[h("a",{href:"#/work",text:X("أعمال","Work")}),h("a",{href:"#/blog",text:X("المدوّنة","Journal")}),h("a",{href:"mailto:"+C.email,text:X("تواصل","Contact")}),t])])])}
+  h("nav",{"aria-label":X("التنقل","Main")},[h("a",{href:"#/work",text:X("أعمال","Work")}),h("a",{href:"#/blog",text:X("المدوّنة","Journal")}),h("a",{href:CAL,target:"_blank",rel:"noopener noreferrer",text:X("احجز مكالمة","Book a call")}),t])])])}
 var dkC=null,dkK=null;
 function dock(){var hs=location.hash,act=hs.indexOf("#/blog")===0?"blog":(hs.indexOf("#/work")===0||hs.indexOf("#/p/")===0)?"work":"home",N="http://www.w3.org/2000/svg";
  function sv(d){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.9");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return s}
- var items=[["home","#/",X("الرئيسية","Home")],["work","#/work",X("أعمال","Work")],["blog","#/blog",X("المدوّنة","Journal")],["c","mailto:"+C.email,X("تواصل","Contact")]];
- var pill=h("div",{class:"dkp"},items.map(function(it){var a=h("a",{href:it[1],text:it[2]});if(it[0]===act){a.className="on";a.setAttribute("aria-current","page")}return a}));
+ var items=[["home","#/",X("الرئيسية","Home")],["work","#/work",X("أعمال","Work")],["blog","#/blog",X("المدوّنة","Journal")],["c",CAL,X("احجز","Book")]];
+ var pill=h("div",{class:"dkp"},items.map(function(it){var a=h("a",{href:it[1],text:it[2]});if(it[0]==="c"){a.target="_blank";a.rel="noopener noreferrer"}if(it[0]===act){a.className="on";a.setAttribute("aria-current","page")}return a}));
  var me=h("a",{class:"dkm",href:"#/","aria-label":X("الرئيسية","Home")},[h("img",{src:"img/me.webp",alt:"",width:"40",height:"40"})]);
  var cal=ext(CAL,"dki",[sv("M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 14h6")]);cal.setAttribute("aria-label",X("احجز مكالمة","Book a call"));
  var mb=h("button",{type:"button",class:"dki","aria-expanded":"false","aria-controls":"dksheet","aria-label":X("القائمة","Menu")},[sv("M4 7h16M4 12h16M4 17h16")]);
@@ -44,7 +44,7 @@ function strip(){var ul=h("ul",{class:"trk"});
   ul.appendChild(h("li",null,[h("a",an,[h("img",{src:"img/"+p.id+"-m.webp",alt:"",width:"260",height:"550",loading:"eager"})])]))})});
  return h("div",{class:"strip"},[ul])}
 function ln(t,i){var s=h("span",{text:t});s.style.setProperty("--i",i);return h("span",{class:"ln"},[s])}
-var CAL="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Project call \u2014 Muhammad Sayed")+"&details="+encodeURIComponent("Tell me about your project, goals and timeline.")+"&add="+encodeURIComponent(C.email);
+var CAL="https://calendar.app.google/zv5oJGkcNFwUoYGs7";
 function cairoOpen(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"numeric",hour12:false}).format(new Date());var hr=parseInt(p,10)%24;return hr>=10&&hr<16}catch(e){return false}}
 function status(){var on=cairoOpen();var el=h("span",{class:"stat","data-s":on?"on":"off",role:"status"},[h("i","aria-hidden"),h("span",{text:""})]);
  function paint(){var o=cairoOpen();el.setAttribute("data-s",o?"on":"off");el.lastChild.textContent=(o?X("أونلاين الآن","Online now"):X("أوفلاين الآن","Offline now"))}
