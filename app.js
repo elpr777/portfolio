@@ -19,6 +19,25 @@ function header(){
  return h("header",{class:"top"+(location.hash.indexOf("#/p/")===0||location.hash.indexOf("#/blog")===0?"":" fx over")},[h("div",{class:"wrap"},[
   h("a",{href:"#/",class:"logo"},[h("img",{class:"me",src:"img/me.webp",alt:"",width:"40",height:"40"}),h("span",{text:X("محمد سيد","Muhammad Sayed")})]),
   h("nav",{"aria-label":X("التنقل","Main")},[h("a",{href:"#/work",text:X("أعمال","Work")}),h("a",{href:"#/blog",text:X("المدوّنة","Journal")}),h("a",{href:"mailto:"+C.email,text:X("تواصل","Contact")}),t])])])}
+var dkC=null,dkK=null;
+function dock(){var hs=location.hash,act=hs.indexOf("#/blog")===0?"blog":(hs.indexOf("#/work")===0||hs.indexOf("#/p/")===0)?"work":"home",N="http://www.w3.org/2000/svg";
+ function sv(d){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.9");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return s}
+ var items=[["home","#/",X("الرئيسية","Home")],["work","#/work",X("أعمال","Work")],["blog","#/blog",X("المدوّنة","Journal")],["c","mailto:"+C.email,X("تواصل","Contact")]];
+ var pill=h("div",{class:"dkp"},items.map(function(it){var a=h("a",{href:it[1],text:it[2]});if(it[0]===act){a.className="on";a.setAttribute("aria-current","page")}return a}));
+ var me=h("a",{class:"dkm",href:"#/","aria-label":X("الرئيسية","Home")},[h("img",{src:"img/me.webp",alt:"",width:"40",height:"40"})]);
+ var cal=ext(CAL,"dki",[sv("M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 14h6")]);cal.setAttribute("aria-label",X("احجز مكالمة","Book a call"));
+ var mb=h("button",{type:"button",class:"dki","aria-expanded":"false","aria-controls":"dksheet","aria-label":X("القائمة","Menu")},[sv("M4 7h16M4 12h16M4 17h16")]);
+ var sh=h("div",{class:"dks",id:"dksheet",hidden:"hidden"},[
+  h("button",{type:"button",lang:L==="ar"?"en":"ar",text:L==="ar"?"English":"عربي"}),
+  h("button",{type:"button",text:TH==="dark"?X("الوضع الفاتح","Light mode"):X("الوضع الداكن","Dark mode")}),
+  h("a",{href:"mailto:"+C.email,text:C.email,dir:"ltr"})]);
+ sh.children[0].onclick=function(){L=L==="ar"?"en":"ar";save("ms2_lang",L);root.lang=L;root.dir=L==="ar"?"rtl":"ltr";render()};
+ sh.children[1].onclick=function(){TH=TH==="dark"?"light":"dark";save("ms2_theme",TH);root.dataset.theme=TH;render()};
+ function close(){sh.hidden=true;mb.setAttribute("aria-expanded","false")}
+ mb.onclick=function(e){e.stopPropagation();var o=sh.hidden;sh.hidden=!o;mb.setAttribute("aria-expanded",o?"true":"false")};
+ sh.onclick=function(e){e.stopPropagation()};
+ if(dkC){document.removeEventListener("click",dkC);document.removeEventListener("keydown",dkK)}dkC=close;dkK=function(e){if(e.key==="Escape")close()};document.addEventListener("click",dkC);document.addEventListener("keydown",dkK);
+ return h("nav",{class:"dock","aria-label":X("التنقل","Main")},[sh,me,pill,cal,mb])}
 function words(s,em){var i=0,out=[];s.split(" ").forEach(function(w){var isE=em&&w===em;var sp=h("span",{text:w});sp.style.setProperty("--i",i++);var wr=h("span",{class:"w"},[sp]);out.push(isE?h("em",null,[wr]):wr);out.push(" ")});return out}
 function strip(){var ul=h("ul",{class:"trk"});
  [0,1].forEach(function(d){D.P.forEach(function(p){var an={href:"#/p/"+p.id,"aria-label":P(p.n)};if(d){an["aria-hidden"]="true";an.tabindex="-1"}
@@ -39,7 +58,7 @@ function hero(){var n=L==="ar"?["محمد","سيد"]:["Muhammad","Sayed"];
   h("canvas",{class:"hbg","aria-hidden":"true"}),
   h("h1",{class:"sr",text:n.join(" ")}),
   pitch(),
-  h("div",{class:"mt"},[h("span",{text:X("مدير تصميم","Design Director")}),h("span",{text:X("القاهرة","Cairo")}),h("span",{text:X("10+ سنين في المواقع","10+ years in web")}),status()].map(function(e,i){e.style.setProperty("--i",i);return e})) ])}
+  h("div",{class:"mt"},[h("span",{text:X("مطور علامات تجارية","Brand Developer")}),h("span",{text:X("القاهرة","Cairo")}),h("span",{text:X("16+ سنة خبرة","16+ years of experience")}),status()].map(function(e,i){e.style.setProperty("--i",i);return e})) ])}
 function industries(){var ul=h("ul"),n=D.IND.length;for(var k=0;k<2;k++)D.IND.forEach(function(w){var li=h("li",{text:X(w[0],w[1])});if(k)li.setAttribute("aria-hidden","true");ul.appendChild(li)});
  var sec=h("section",{class:"ind","aria-label":X("المجالات اللي اشتغلت فيها","Industries I work in")},[ul]);return h("div",{class:"indw"},[sec])}
 function movePv(){raf=0;tx+=(cx-tx)*.16;ty+=(cy-ty)*.16;pv.style.transform="translate3d("+Math.round(tx+28)+"px,"+Math.round(ty-110)+"px,0) scale(1)";if(Math.abs(cx-tx)>.5||Math.abs(cy-ty)>.5)raf=requestAnimationFrame(movePv)}
@@ -190,8 +209,8 @@ function render(){var hash=location.hash.replace(/^#\/?/,""),pg=null,seg=hash.sp
  if(seg[0]==="p"&&/^[a-z]+$/.test(seg[1]||""))pg=project(seg[1]);
  var bl=null;if(seg[0]==="blog"&&window.BlogUI)bl=seg[1]&&/^[a-z0-9-]+$/.test(seg[1])?BlogUI.article(h,L,seg[1]):BlogUI.list(h,L);
  var body=pg?[pg]:bl?[bl]:[h("main",{id:"main"},[hero(),industries(),work(),pack(),testi(),numbers(),blogHome()])];
- app.appendChild(skip);app.appendChild(pb);app.appendChild(header());body.forEach(function(b){app.appendChild(b)});app.appendChild(footer());app.appendChild(pv);
- document.title=bl?(seg[1]&&BlogUI.find(seg[1])?P(BlogUI.find(seg[1]).title)+" | ":X("المدوّنة | ","Journal | "))+X("محمد سيد","Muhammad Sayed"):pg?P(D.P.find(function(p){return p.id===seg[1]}).n)+" | "+X("محمد سيد","Muhammad Sayed"):X("محمد سيد | مدير تصميم","Muhammad Sayed | Design Director");
+ app.appendChild(skip);app.appendChild(pb);app.appendChild(header());app.appendChild(dock());body.forEach(function(b){app.appendChild(b)});app.appendChild(footer());app.appendChild(pv);
+ document.title=bl?(seg[1]&&BlogUI.find(seg[1])?P(BlogUI.find(seg[1]).title)+" | ":X("المدوّنة | ","Journal | "))+X("محمد سيد","Muhammad Sayed"):pg?P(D.P.find(function(p){return p.id===seg[1]}).n)+" | "+X("محمد سيد","Muhammad Sayed"):X("محمد سيد | مطور علامات تجارية","Muhammad Sayed | Brand Developer");
  reveal();prog();
  if(pg)window.scrollTo(0,0);else if(bl)window.scrollTo(0,0);else if(["work","journal"].indexOf(seg[0])>-1){var t=document.getElementById(seg[0]);if(t)t.scrollIntoView()}else window.scrollTo(0,0)}
 addEventListener("hashchange",render);addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);
