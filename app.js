@@ -50,15 +50,15 @@ function status(){var on=cairoOpen();var el=h("span",{class:"stat","data-s":on?"
  function paint(){var o=cairoOpen();el.setAttribute("data-s",o?"on":"off");el.lastChild.textContent=(o?X("أونلاين الآن","Online now"):X("أوفلاين الآن","Offline now"))}
  paint();var t=setInterval(function(){if(!el.isConnected){clearInterval(t);return}paint()},60000);return el}
 function pitch(){return h("div",{class:"pitch"},[
-  h("h2",{class:"hl",text:X("الموقع بيفرق.\nعشان تبيع أحسن.","Your website matters\nfor selling better.")}),
-  h("p",{class:"sb",text:X("ببني مواقع وهويات بتقنع الزائر وتحوّله لعميل من أول شاشة.","Build websites and brands that win trust on the first screen and turn visitors into customers.")}),
+  h("h2",{class:"hl",text:X("الزائر بيقرر في ثواني.\nخلّيه يختارك.","Visitors decide in seconds.\nMake them choose you.")}),
+  h("p",{class:"sb",text:X("مواقع وهويات بتوضّح إنت مين، وليه تستاهل، وإزاي يوصلك.","Websites and brands that show who you are, why you are worth it, and how to reach you.")}),
   h("div",{class:"pc"},[ext(CAL,"hbtn",[h("span",{text:X("احجز مكالمة \u2197","Book a call \u2197")})])])])}
 function hero(){var n=L==="ar"?["محمد","سيد"]:["Muhammad","Sayed"];
  return h("section",{class:"hero3"},[
   h("canvas",{class:"hbg","aria-hidden":"true"}),
   h("h1",{class:"sr",text:n.join(" ")}),
   pitch(),
-  h("div",{class:"mt"},[h("span",{text:X("مطور علامات تجارية","Brand Developer")}),h("span",{text:X("القاهرة","Cairo")}),h("span",{text:X("16+ سنة خبرة","16+ years of experience")}),status()].map(function(e,i){e.style.setProperty("--i",i);return e})) ])}
+  h("div",{class:"mt"},[h("span",{text:X("مطور علامات تجارية","Brand Developer")}),h("span",{text:X("القاهرة","Cairo")}),h("span",{text:X("10+ سنين تصميم","10+ years in design")}),status()].map(function(e,i){e.style.setProperty("--i",i);return e})) ])}
 function industries(){var ul=h("ul"),n=D.IND.length;for(var k=0;k<2;k++)D.IND.forEach(function(w){var li=h("li",{text:X(w[0],w[1])});if(k)li.setAttribute("aria-hidden","true");ul.appendChild(li)});
  var sec=h("section",{class:"ind","aria-label":X("المجالات اللي اشتغلت فيها","Industries I work in")},[ul]);return h("div",{class:"indw"},[sec])}
 function movePv(){raf=0;tx+=(cx-tx)*.16;ty+=(cy-ty)*.16;pv.style.transform="translate3d("+Math.round(tx+28)+"px,"+Math.round(ty-110)+"px,0) scale(1)";if(Math.abs(cx-tx)>.5||Math.abs(cy-ty)>.5)raf=requestAnimationFrame(movePv)}

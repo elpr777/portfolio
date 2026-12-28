@@ -1,95 +1,112 @@
-/* Hero background (creative code): a live topographic field.
-   A smooth scalar field is sampled on a coarse grid every frame and contoured with marching squares.
-   The pointer raises a hill, taps send ripples through it. Pauses off-screen / hidden tab,
-   slows to a gentle drift for reduced motion, DPR capped at 2. */
+/* Hero background (creative code): building blocks that assemble a web page, then rearrange into the next one.
+   The pointer nudges blocks aside, a tap takes the page apart and it rebuilds. Pauses off-screen / hidden tab,
+   draws one assembled page for reduced motion, DPR capped at 2. */
 (function () {
   "use strict";
   var RM = matchMedia("(prefers-reduced-motion: reduce)");
+  var BLUE = "36,87,255", HOLD = 4200, MOVE = 1100, STAGGER = 55;
+  /* [x, y, w, h, kind] in hero units. kind: 0 outline, 1 solid (action), 2 tinted (image).
+     Blocks live in the top and bottom bands so the headline stays clear. */
+  var PAGES = [
+    [ /* landing page */
+      [.06,.11,.10,.025,2],[.58,.11,.07,.025,0],[.68,.11,.07,.025,0],[.80,.11,.14,.025,1],
+      [.06,.165,.42,.085,2],[.52,.165,.42,.022,0],[.52,.20,.30,.022,0],[.52,.232,.18,.022,1],
+      [.06,.70,.27,.085,2],[.365,.70,.27,.085,2],[.67,.70,.27,.085,2],
+      [.06,.80,.27,.022,0],[.365,.80,.27,.022,0],[.67,.80,.27,.022,0]],
+    [ /* online store */
+      [.06,.11,.14,.025,1],[.24,.11,.46,.025,0],[.74,.11,.08,.025,0],[.86,.11,.08,.025,0],
+      [.06,.165,.205,.085,2],[.29,.165,.205,.085,2],[.52,.165,.205,.085,2],[.75,.165,.19,.085,2],
+      [.06,.70,.42,.11,2],[.52,.70,.42,.03,0],[.52,.745,.28,.022,0],
+      [.52,.78,.20,.03,1],[.06,.825,.20,.022,0],[.29,.825,.205,.022,0]],
+    [ /* booking / contact */
+      [.06,.11,.08,.025,0],[.17,.11,.08,.025,0],[.28,.11,.08,.025,0],[.80,.11,.14,.025,2],
+      [.06,.165,.27,.085,0],[.365,.165,.27,.085,0],[.67,.165,.27,.085,0],[.365,.232,.27,.018,1],
+      [.20,.70,.60,.032,0],[.20,.745,.60,.032,0],[.20,.79,.38,.032,0],
+      [.62,.79,.18,.032,1],[.06,.70,.10,.122,2],[.84,.70,.10,.122,2]]
+  ];
+  function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
   function init(cv) {
     if (cv.__hb) return; cv.__hb = 1;
     var ctx = cv.getContext("2d", { alpha: false }); if (!ctx) return;
-    var hero = cv.parentNode, W = 0, H = 0, cs = 16, nx = 0, ny = 0, F = null, raf = 0, vis = true, t = 0;
-    var tx = -9999, ty = -9999, px = -9999, py = -9999, pw = 0, ripples = [];
-    var ground = "#D4FF3A"; // fixed: a computed colour can be altered by browser force-dark
-    var LV = [], STEP = .34, i0;
-    for (i0 = -9; i0 <= 9; i0++) LV.push(i0 * STEP);
+    var hero = cv.parentNode, W = 0, H = 0, raf = 0, vis = true, page = 0, since = 0, px = -9999, py = -9999, last = 0;
+    var top = [0, 0], bot = [0, 0];
+    var B = PAGES[0].map(function (_, i) {
+      var a = i * 2.39996;
+      var from = [.5 + Math.cos(a) * .75, .5 + Math.sin(a) * .75, .05, .03];
+      return { from: from, to: PAGES[0][i], cur: from.slice(), kind: PAGES[0][i][4], ox: 0, oy: 0 };
+    });
     function size() {
       var r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
       W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      measure(r);
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cs = W < 700 ? 18 : 14; nx = Math.ceil(W / cs) + 1; ny = Math.ceil(H / cs) + 1;
-      F = new Float32Array((nx + 1) * (ny + 1));
     }
-    function field() {
-      var kf = W < 700 ? 2.3 : 1, sx = .0042 * kf, sy = .0058 * kf, k = 0, hx = px, hy = py;
-      for (var j = 0; j <= ny; j++) {
-        var y = j * cs;
-        for (var i = 0; i <= nx; i++, k++) {
-          var x = i * cs;
-          var v = Math.sin(x * sx + t * .42) * 1.15 + Math.cos(y * sy - t * .31) * 1.05
-                + Math.sin((x + y) * .0027 * kf + t * .22) * 1.2 + Math.sin(Math.hypot(x - W * .5, y - H * .45) * .006 * kf - t * .5) * 1.1;
-          if (pw > .01) { var dx = x - hx, dy = y - hy; v += pw * 3.1 * Math.exp(-(dx * dx + dy * dy) / (2 * 150 * 150)); }
-          for (var q = 0; q < ripples.length; q++) {
-            var rp = ripples[q], d = Math.hypot(x - rp.x, y - rp.y), a = (d - rp.a * 420) * .028;
-            v += Math.cos(a) * Math.exp(-a * a * .5) * rp.s * 1.6;
-          }
-          F[k] = v;
-        }
-      }
+    /* The two free bands: between the header and the headline, and between the button and the meta line. */
+    function measure(r) {
+      function edge(sel, side, fallback) { var el = hero.querySelector(sel); return el ? el.getBoundingClientRect()[side] - r.top : fallback; }
+      var a = W < 900 ? 24 : 84, z = edge(".hl", "top", H * .3) - 20;
+      top = [a, Math.max(a + 40, z)];
+      var c = edge(".pc", "bottom", H * .68) + 24, d = edge(".mt", "top", H * .9) - 24;
+      bot = [c, Math.max(c + 40, d)];
     }
-    function iso(l, a, b) { return (l - a) / (b - a); }
-    function draw() {
-      ctx.fillStyle = ground; ctx.fillRect(0, 0, W, H);
-      var row = nx + 1;
-      for (var li = 0; li < LV.length; li++) {
-        var l = LV[li], major = (li % 4 === 1);
-        ctx.beginPath();
-        for (var j = 0; j < ny; j++) {
-          for (var i = 0; i < nx; i++) {
-            var k = j * row + i, a = F[k], b = F[k + 1], c = F[k + row + 1], d = F[k + row];
-            var mn = a < b ? a : b, mx = a < b ? b : a; if (c < mn) mn = c; if (c > mx) mx = c; if (d < mn) mn = d; if (d > mx) mx = d;
-            if (l < mn || l > mx) continue;
-            var cse = (a >= l ? 8 : 0) | (b >= l ? 4 : 0) | (c >= l ? 2 : 0) | (d >= l ? 1 : 0);
-            if (cse === 0 || cse === 15) continue;
-            var x0 = i * cs, y0 = j * cs;
-            var T = [x0 + iso(l, a, b) * cs, y0], R = [x0 + cs, y0 + iso(l, b, c) * cs], B = [x0 + iso(l, d, c) * cs, y0 + cs], Lf = [x0, y0 + iso(l, a, d) * cs];
-            var s;
-            switch (cse) {
-              case 1: case 14: s = [Lf, B]; break;
-              case 2: case 13: s = [B, R]; break;
-              case 3: case 12: s = [Lf, R]; break;
-              case 4: case 11: s = [T, R]; break;
-              case 5: s = [T, R, Lf, B]; break;
-              case 6: case 9: s = [T, B]; break;
-              case 7: case 8: s = [T, Lf]; break;
-              case 10: s = [T, Lf, R, B]; break;
-            }
-            for (var m = 0; m < s.length; m += 2) { ctx.moveTo(s[m][0], s[m][1]); ctx.lineTo(s[m + 1][0], s[m + 1][1]); }
-          }
-        }
-        ctx.lineWidth = major ? 1.5 : .8; ctx.strokeStyle = major ? "rgba(10,10,10,.92)" : "rgba(10,10,10,.5)"; ctx.stroke();
-      }
-      // soft lemon halo behind the copy so the lines never fight the text
-      var gr = ctx.createRadialGradient(W * .5, H * .46, 0, W * .5, H * .46, Math.max(W * .55, H * .5));
-      gr.addColorStop(0, "rgba(212,255,58,.88)"); gr.addColorStop(.55, "rgba(212,255,58,.6)"); gr.addColorStop(1, "rgba(212,255,58,0)");
-      ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    function mapY(y) { return y < .5 ? top[0] + (y - .10) / .16 * (top[1] - top[0]) : bot[0] + (y - .69) / .17 * (bot[1] - bot[0]); }
+    function rect(x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      ctx.beginPath(); ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
-    function frame() {
+    function draw(el) {
+      ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, W, H);
+      var g = W < 700 ? 26 : 40;
+      ctx.fillStyle = "rgba(" + BLUE + ",.28)";
+      for (var y = g / 2; y < H; y += g) for (var x = g / 2; x < W; x += g) ctx.fillRect(x, y, 1.5, 1.5);
+      B.forEach(function (b, i) {
+        var k = Math.max(0, Math.min(1, (el - i * STAGGER) / MOVE)), e = ease(k), j;
+        for (j = 0; j < 4; j++) b.cur[j] = b.from[j] + (b.to[j] - b.from[j]) * e;
+        var bx = b.cur[0] * W, bw = b.cur[2] * W, by = mapY(b.cur[1]), bh = mapY(b.cur[1] + b.cur[3]) - by;
+        if (e < 1) { by = b.cur[1] * H * (1 - e) + by * e; bh = Math.max(4, b.cur[3] * H * (1 - e) + bh * e); }
+        var dx = bx + bw / 2 - px, dy = by + bh / 2 - py, d = Math.hypot(dx, dy) || 1, f = d < 170 ? (170 - d) / 170 * 26 : 0;
+        b.ox += (dx / d * f - b.ox) * .12; b.oy += (dy / d * f - b.oy) * .12;
+        rect(bx + b.ox, by + b.oy, bw, bh, 10);
+        if (b.kind === 1) { ctx.fillStyle = "rgba(" + BLUE + ",.95)"; ctx.fill(); return; }
+        if (b.kind === 2) { ctx.fillStyle = "rgba(" + BLUE + ",.2)"; ctx.fill(); }
+        ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(" + BLUE + "," + (b.kind === 2 ? ".55" : ".7") + ")"; ctx.stroke();
+      });
+    }
+    function next(now, scatter) {
+      if (!scatter) page = (page + 1) % PAGES.length;
+      B.forEach(function (b, i) {
+        b.from = b.cur.slice();
+        if (scatter) { var a = i * 2.39996 + now; b.from = [.5 + Math.cos(a) * .6, .5 + Math.sin(a) * .6, b.cur[2] * .6, b.cur[3] * .6]; }
+        b.to = PAGES[page][i]; b.kind = PAGES[page][i][4];
+      });
+      since = now;
+    }
+    function frame(now) {
       raf = 0; if (!cv.isConnected) return;
-      t += RM.matches ? .004 : .012; pw += ((px > -999 ? 1 : 0) - pw) * .06;
-      if (tx > -999) { if (px < -999) { px = tx; py = ty; } px += (tx - px) * .12; py += (ty - py) * .12; }
-      for (var q = ripples.length - 1; q >= 0; q--) { var rp = ripples[q]; rp.a += .012; rp.s *= .985; if (rp.a > 1.6) ripples.splice(q, 1); }
-      field(); draw();
+      if (!since || now - last > 500) since = since ? since + (now - last) : now;
+      last = now;
+      if (now - since > HOLD + MOVE) next(now, false);
+      draw(now - since);
       if (vis) raf = requestAnimationFrame(frame);
     }
-    function start() { if (!raf && vis && cv.isConnected) raf = requestAnimationFrame(frame); }
-    function pos(e) { var r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; }
+    function still() { B.forEach(function (b) { b.from = b.to; }); draw(1e6); }
+    function start() {
+      if (!cv.isConnected) return;
+      if (RM.matches) { still(); return; }
+      if (!raf && vis) raf = requestAnimationFrame(frame);
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function pos(e) { var r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }
     size(); start();
+    if (document.fonts) document.fonts.ready.then(function () { size(); start(); });
     hero.addEventListener("pointermove", pos, { passive: true });
-    hero.addEventListener("pointerdown", function (e) { pos(e); if (ripples.length < 4) ripples.push({ x: tx, y: ty, a: 0, s: 1 }); }, { passive: true });
-    hero.addEventListener("pointerleave", function () { tx = ty = px = py = -9999; }, { passive: true });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting && !document.hidden; vis ? start() : (raf && cancelAnimationFrame(raf), raf = 0); }).observe(hero);
-    document.addEventListener("visibilitychange", function () { vis = !document.hidden; vis ? start() : (raf && cancelAnimationFrame(raf), raf = 0); });
+    hero.addEventListener("pointerdown", function (e) { pos(e); if (!RM.matches && !e.target.closest("a,button")) next(performance.now(), true); }, { passive: true });
+    hero.addEventListener("pointerleave", function () { px = py = -9999; }, { passive: true });
+    hero.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") px = py = -9999; }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting && !document.hidden; vis ? start() : stop(); }).observe(hero);
+    document.addEventListener("visibilitychange", function () { vis = !document.hidden; vis ? start() : stop(); });
     var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); start(); }, 150); });
   }
   function scan() { var l = document.querySelectorAll("canvas.hbg"); for (var i = 0; i < l.length; i++) init(l[i]); }
