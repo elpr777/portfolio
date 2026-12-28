@@ -22,7 +22,7 @@ function header(){
 var dkC=null,dkK=null;
 function dock(){var hs=location.hash,act=hs.indexOf("#/blog")===0?"blog":(hs.indexOf("#/work")===0||hs.indexOf("#/p/")===0)?"work":"home",N="http://www.w3.org/2000/svg";
  function sv(d){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.9");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return s}
- var items=[["home","#/",X("الرئيسية","Home")],["work","#/work",X("أعمال","Work")],["blog","#/blog",X("المدوّنة","Journal")],["c",CAL,X("احجز","Book")]];
+ var items=[["home","#/",X("الرئيسية","Home")],["work","#/work",X("أعمال","Work")],["blog","#/blog",X("المدوّنة","Journal")]];
  var pill=h("div",{class:"dkp"},items.map(function(it){var a=h("a",{href:it[1],text:it[2]});if(it[0]==="c"){a.target="_blank";a.rel="noopener noreferrer"}if(it[0]===act){a.className="on";a.setAttribute("aria-current","page")}return a}));
  var me=h("a",{class:"dkm",href:"#/","aria-label":X("الرئيسية","Home")},[h("img",{src:"img/me.webp",alt:"",width:"40",height:"40"})]);
  var cal=ext(CAL,"dki",[sv("M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 14h6")]);cal.setAttribute("aria-label",X("احجز مكالمة","Book a call"));

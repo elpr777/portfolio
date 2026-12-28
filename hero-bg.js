@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var RM = matchMedia("(prefers-reduced-motion: reduce)");
-  var BLUE = "36,87,255", HOLD = 4200, MOVE = 1100, STAGGER = 55;
+  var BLUE = "36,87,255", HOLD = 1400, MOVE = 1100, STAGGER = 70;
   /* [x, y, w, h, kind] in hero units. kind: 0 outline, 1 solid (action), 2 tinted (image).
      Blocks live in the top and bottom bands so the headline stays clear. */
   var PAGES = [
@@ -33,7 +33,7 @@
     var B = PAGES[0].map(function (_, i) {
       var a = i * 2.39996;
       var from = [.5 + Math.cos(a) * .75, .5 + Math.sin(a) * .75, .05, .03];
-      return { from: from, to: PAGES[0][i], cur: from.slice(), kind: PAGES[0][i][4], ox: 0, oy: 0 };
+      return { from: from, to: PAGES[0][i], cur: from.slice(), raw: 1, kind: PAGES[0][i][4], ox: 0, oy: 0 };
     });
     function size() {
       var r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -65,10 +65,11 @@
         var k = Math.max(0, Math.min(1, (el - i * STAGGER) / MOVE)), e = ease(k), j;
         for (j = 0; j < 4; j++) b.cur[j] = b.from[j] + (b.to[j] - b.from[j]) * e;
         var bx = b.cur[0] * W, bw = b.cur[2] * W, by = mapY(b.cur[1]), bh = mapY(b.cur[1] + b.cur[3]) - by;
-        if (e < 1) { by = b.cur[1] * H * (1 - e) + by * e; bh = Math.max(4, b.cur[3] * H * (1 - e) + bh * e); }
+        if (e < 1 && b.raw) { by = b.cur[1] * H * (1 - e) + by * e; bh = Math.max(4, b.cur[3] * H * (1 - e) + bh * e); }
         var dx = bx + bw / 2 - px, dy = by + bh / 2 - py, d = Math.hypot(dx, dy) || 1, f = d < 170 ? (170 - d) / 170 * 26 : 0;
         b.ox += (dx / d * f - b.ox) * .12; b.oy += (dy / d * f - b.oy) * .12;
-        rect(bx + b.ox, by + b.oy, bw, bh, 10);
+        var fl = RM.matches ? 0 : Math.sin(el / 420 + i * .9) * 4;
+        rect(bx + b.ox, by + b.oy + fl, bw, bh, 10);
         if (b.kind === 1) { ctx.fillStyle = "rgba(" + BLUE + ",.95)"; ctx.fill(); return; }
         if (b.kind === 2) { ctx.fillStyle = "rgba(" + BLUE + ",.2)"; ctx.fill(); }
         ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(" + BLUE + "," + (b.kind === 2 ? ".55" : ".7") + ")"; ctx.stroke();
@@ -77,7 +78,7 @@
     function next(now, scatter) {
       if (!scatter) page = (page + 1) % PAGES.length;
       B.forEach(function (b, i) {
-        b.from = b.cur.slice();
+        b.from = b.cur.slice(); b.raw = scatter ? 1 : 0;
         if (scatter) { var a = i * 2.39996 + now; b.from = [.5 + Math.cos(a) * .6, .5 + Math.sin(a) * .6, b.cur[2] * .6, b.cur[3] * .6]; }
         b.to = PAGES[page][i]; b.kind = PAGES[page][i][4];
       });
@@ -91,7 +92,17 @@
       draw(now - since);
       if (vis) raf = requestAnimationFrame(frame);
     }
-    function still() { B.forEach(function (b) { b.from = b.to; }); draw(1e6); }
+    function calm() {
+      page = (page + 1) % PAGES.length;
+      B.forEach(function (b, i) { b.to = PAGES[page][i]; b.from = b.to; b.kind = b.to[4]; });
+      cv.style.opacity = "0"; draw(1e6); requestAnimationFrame(function () { cv.style.opacity = "1"; });
+    }
+    var timer = 0;
+    function still() {
+      B.forEach(function (b) { b.from = b.to; }); draw(1e6);
+      cv.style.transition = "opacity .6s";
+      if (!timer) timer = setInterval(function () { if (!cv.isConnected) { clearInterval(timer); return; } if (vis) calm(); }, 3200);
+    }
     function start() {
       if (!cv.isConnected) return;
       if (RM.matches) { still(); return; }
