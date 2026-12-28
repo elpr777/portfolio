@@ -465,13 +465,29 @@ footer.ft .fli{gap:.2rem}
 .pack h2{margin:0;font:400 clamp(2rem,5.5vw,4rem)/1.1 var(--fd);letter-spacing:-.02em;max-inline-size:20ch;text-transform:none}
 [lang=ar] .pack h2{font-family:var(--fd);font-weight:600;line-height:1.3;letter-spacing:0;max-inline-size:none}
 .pks{margin:.9rem 0 0;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--mut);max-inline-size:56ch}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(1rem,2.5vw,1.75rem);margin-top:clamp(1.75rem,4vw,2.75rem);align-items:start}
-.pcard{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(1.25rem,3vw,2.25rem);min-block-size:30rem;display:flex;flex-direction:column}
-.ppb{block-size:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:1.5rem}
-.ppb i{display:block;block-size:100%;inline-size:var(--p,20%);background:var(--ink);border-radius:4px;transition:inline-size .5s var(--ease)}
-.pbody{display:flex;flex-direction:column;flex:1;gap:1rem}
+.pflow{margin-top:clamp(1.5rem,4vw,2.75rem)}
+.prail{position:sticky;top:0;z-index:6;background:var(--bg);padding:1rem 0 .6rem;--p:0}
+.prail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.prail ol::before,.prail ol::after{content:"";position:absolute;top:20px;inset-inline-start:10%;inline-size:80%;block-size:3px;border-radius:3px;background:var(--line)}
+.prail ol::after{background:var(--lem);inline-size:calc(80% * var(--p));transition:inline-size .5s var(--ease)}
+.prail li{position:relative;z-index:1;text-align:center}
+.prail button{display:grid;justify-items:center;gap:.45rem;inline-size:100%;min-block-size:44px;padding:0;border:0;background:none;color:var(--mut);font:600 .9rem/1.4 var(--fb);cursor:pointer}
+.pn{display:grid;place-items:center;inline-size:43px;block-size:43px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font:700 1.05rem/1 var(--fb);transition:background .35s,border-color .35s,color .35s,transform .35s var(--ease)}
+.prail .done .pn{border-color:var(--lem);color:var(--ink)}
+.prail .on{color:var(--ink)}
+.prail .on .pn{background:var(--lem);border-color:var(--lem);color:var(--on-lem);transform:scale(1.1);box-shadow:0 0 0 6px color-mix(in srgb,var(--lem) 25%,transparent)}
+.prail button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:14px}
+.pnow{display:none;margin:.55rem 0 0;text-align:center;font-weight:700;color:var(--ink)}
+@media(max-width:700px) and (max-height:760px){.prail{padding:.6rem 0 .4rem}.pnow{margin-top:.35rem;font-size:.95rem}.pcard{gap:.5rem!important;padding:.85rem}.phd h3{font-size:1.1rem}.psd{font-size:.86rem!important;line-height:1.55!important}.psh{font-size:.92rem!important}.pcols{gap:.55rem!important}.pkl{gap:.3rem!important}.pkl li{font-size:.84rem!important}.pk{inline-size:1.2rem;block-size:1.2rem}.pso{font-size:.84rem!important;padding:.5rem .7rem!important}}
+.pstack{list-style:none;margin:0;padding:.5rem 0 0}
+.pstack>li{position:sticky;margin-bottom:38vh}
+.pstack>li:last-child{margin-bottom:0}
+.pcard{display:flex;flex-direction:column;gap:1rem;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(1.15rem,3vw,2.25rem);transform-origin:50% 0;box-shadow:0 -12px 34px -18px rgba(0,0,0,.7)}
+.phd{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.9rem;align-items:center}
+.phd .pic{grid-row:span 2;background:var(--lem);color:var(--on-lem)}
+.phd h3{margin:0;font:700 clamp(1.3rem,2.6vw,2rem)/1.35 var(--fb)}
+.psh{margin:0;font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.6}
 .pst{margin:0;font-size:.9rem;font-weight:600;color:var(--mut)}
-.pbody h3{margin:0;font:600 clamp(1.4rem,2.6vw,2rem)/1.3 var(--fb);letter-spacing:-.01em}
 .psd{margin:0;color:var(--mut);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.8;max-inline-size:62ch}
 .pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;margin-top:.5rem}
 .pcols h4{margin:0 0 .5rem;font:600 .85rem/1.2 var(--fb);color:var(--mut)}
@@ -481,20 +497,9 @@ footer.ft .fli{gap:.2rem}
 .pk svg{inline-size:.95rem;block-size:.95rem}
 .pso{margin:.25rem 0 0;padding:1rem 1.15rem;border-radius:16px;background:var(--bg);border:1px solid var(--line);line-height:1.7}
 .pso b{font-weight:700}
-.pnx{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;min-block-size:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem/1 var(--fb);cursor:pointer;transition:background .2s,border-color .2s}
-.pnx:hover{border-color:var(--ink)}
-.pnx:focus-visible,.ptl button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.ptl{display:grid;gap:.75rem}
-.ptl button{display:flex;align-items:center;gap:1rem;inline-size:100%;min-block-size:72px;padding:.9rem 1.1rem;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;text-align:start;cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease)}
-.ptl button:hover{border-color:var(--ink)}
-.ptl button.on{background:var(--lem);color:var(--on-lem);border-color:var(--lem)}
 .pic{flex:none;display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:14px;background:rgba(128,128,120,.16)}
-.on .pic{background:rgba(10,10,10,.12)}
 .pic svg{inline-size:22px;block-size:22px}
-.ptx{display:grid;gap:.15rem;font-weight:600;font-size:1.02rem;line-height:1.35}
-.ptx small{font-size:.8rem;font-weight:600;opacity:.65;letter-spacing:.05em}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}.ptl{display:flex;overflow-x:auto;gap:.6rem;padding-block-end:.4rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.ptl button{inline-size:auto;flex:none;min-block-size:60px;scroll-snap-align:start;padding:.7rem 1rem}.pcard{min-block-size:0}}
-@media(max-width:560px){.pcols{grid-template-columns:1fr}.ptx small{display:none}.pic{inline-size:38px;block-size:38px}}
+@media(max-width:700px){.pl{display:none}.pnow{display:block}.pcols{grid-template-columns:1fr;gap:.9rem}.pic{inline-size:40px;block-size:40px}.pcard{gap:.7rem;border-radius:22px}.psd{font-size:.95rem;line-height:1.65}.psh{font-size:1rem}.pkl{gap:.45rem}.pkl li{font-size:.93rem}.pso{padding:.7rem .9rem;font-size:.93rem}.pstack>li{margin-bottom:30vh}}
 
 /* v8: strip text uses plain theme ink (no background-clip trick, which kept the light-mode colour on some phones after switching theme) */
 .ind li,[data-theme=dark] .ind li{color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;-webkit-background-clip:border-box;background-clip:border-box}

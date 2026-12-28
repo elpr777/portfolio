@@ -112,37 +112,51 @@ function pack(){
    w:[["اختبار على الأجهزة والمتصفحات","Testing across devices and browsers"],["مراجعة السرعة والأمان","Speed and security review"],["ربط الدومين والنشر والتسليم","Domain connection, launch and handover"]],
    c:[["مراجعة النسخة التجريبية وملاحظاتك الأخيرة","Your review of the staging version and last notes"],["موافقتك على الإطلاق","Your go-ahead to launch"]],
    o:["موقع شغال على دومينك وكل ملفاته في إيدك","A live site on your domain, with every file handed over"]}
- ],cur=0,N="http://www.w3.org/2000/svg",
- tabs=[],cardC=null;
+ ],cur=-1,N="http://www.w3.org/2000/svg",dots=[],cards=[];
  function ico(d){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return s}
  function ck(){var s=document.createElementNS(N,"svg"),p=document.createElementNS(N,"path");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");p.setAttribute("d","M5 12.5l4.5 4.5L19 7.5");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","3");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");s.appendChild(p);return h("span",{class:"pk","aria-hidden":"true"},[s])}
- function list(a,cls){return h("ul",{class:cls},a.map(function(t){return h("li",null,[ck(),h("span",{text:X(t[0],t[1])})])}))}
- function fill(){var s=S[cur],last=cur===S.length-1;
-  while(cardC.firstChild)cardC.removeChild(cardC.firstChild);
-  [h("p",{class:"pst",text:X("المرحلة ","Step ")+(cur+1)+X(" من "," of ")+S.length}),
-   h("h3",{id:"ps-h",text:X(s.h[0],s.h[1])}),h("p",{class:"psd",text:X(s.d[0],s.d[1])}),
-   h("div",{class:"pcols"},[
-    h("div",null,[h("h4",{text:X("اللي هيحصل","What happens")}),list(s.w,"pkl")]),
-    h("div",null,[h("h4",{text:X("المطلوب منك","What I need from you")}),list(s.c,"pkl")])]),
-   h("p",{class:"pso"},[h("b",{text:X("الناتج: ","You get: ")}),h("span",{text:X(s.o[0],s.o[1])})])
-  ].forEach(function(n){cardC.appendChild(n)});
-  var nb=h("button",{type:"button",class:"pnx"},[h("span",{text:last?X("ابدأ من الأول","Back to step 1"):X("المرحلة التالية","Next step")}),h("i",{"aria-hidden":"true",text:L==="ar"?"\u2190":"\u2192"})]);
-  nb.onclick=function(){go(last?0:cur+1,true)};cardC.appendChild(nb)}
- function go(n,focus){cur=n;tabs.forEach(function(b,i){var on=i===n;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;b.classList.toggle("on",on)});
-  bar.style.setProperty("--p",((n+1)/S.length*100)+"%");fill();if(focus)tabs[n].focus({preventScroll:true})}
- var bar=h("div",{class:"ppb","aria-hidden":"true"},[h("i")]);
- cardC=h("div",{id:"pcard",class:"pbody",role:"tabpanel","aria-live":"polite"});
- var tl=h("div",{class:"ptl",role:"tablist","aria-label":X("مراحل العمل","Work stages"),"aria-orientation":"vertical"},S.map(function(s,i){
-  var b=h("button",{type:"button",role:"tab",id:"pt"+i,"aria-controls":"pcard","aria-selected":"false"},[h("span",{class:"pic","aria-hidden":"true"},[ico(s.i)]),h("span",{class:"ptx"},[h("small",{text:"0"+(i+1)}),h("span",{text:X(s.t[0],s.t[1])})])]);
-  b.onclick=function(){go(i,false)};
-  b.onkeydown=function(e){var k=e.key,d=0;if(k==="ArrowDown"||k==="ArrowRight")d=1;else if(k==="ArrowUp"||k==="ArrowLeft")d=-1;else if(k==="Home")d=-cur;else if(k==="End")d=S.length-1-cur;else return;e.preventDefault();var n=Math.max(0,Math.min(S.length-1,cur+d));if(k==="ArrowRight"||k==="ArrowLeft"){n=Math.max(0,Math.min(S.length-1,cur+(L==="ar"?-d:d)))}go(n,true)};
-  tabs.push(b);return b}));
+ function list(a){return h("ul",{class:"pkl"},a.map(function(t){return h("li",null,[ck(),h("span",{text:X(t[0],t[1])})])}))}
+ var now=h("p",{class:"pnow","aria-hidden":"true"});
+ var nav=h("nav",{class:"prail","aria-label":X("مراحل العمل","Work stages")},[h("ol",null,S.map(function(s,i){
+   var b=h("button",{type:"button"},[h("span",{class:"pn",text:String(i+1)}),h("span",{class:"pl",text:X(s.t[0],s.t[1])})]);
+   b.onclick=function(){jump(i)};dots.push(b);return h("li",null,[b])})),now]);
+ var stack=h("ol",{class:"pstack"},S.map(function(s,i){
+   var art=h("article",{class:"pcard"},[
+    h("header",{class:"phd"},[h("span",{class:"pic","aria-hidden":"true"},[ico(s.i)]),h("p",{class:"pst",text:X("المرحلة ","Step ")+(i+1)+X(" من "," of ")+S.length}),h("h3",{text:X(s.t[0],s.t[1])})]),
+    h("p",{class:"psh",text:X(s.h[0],s.h[1])}),h("p",{class:"psd",text:X(s.d[0],s.d[1])}),
+    h("div",{class:"pcols"},[
+     h("div",null,[h("h4",{text:X("اللي هيحصل","What happens")}),list(s.w)]),
+     h("div",null,[h("h4",{text:X("المطلوب منك","What I need from you")}),list(s.c)])]),
+    h("p",{class:"pso"},[h("b",{text:X("الناتج: ","You get: ")}),h("span",{text:X(s.o[0],s.o[1])})])]);
+   var li=h("li",null,[art]);cards.push(li);return li}));
+ /* cards share one height and one sticky line, so each next card covers the previous one completely */
+ function layout(){if(!stack.isConnected)return;
+  cards.forEach(function(li){li.firstChild.style.minBlockSize=""});
+  var max=0;cards.forEach(function(li){max=Math.max(max,li.firstChild.offsetHeight)});
+  var hd=document.querySelector("header.top"),off=hd?hd.offsetHeight:0;nav.style.top=off+"px";
+  var top=Math.min(off+nav.offsetHeight+8,innerHeight-max-96);
+  cards.forEach(function(li,i){li.firstChild.style.minBlockSize=max+"px";li.style.top=(top+i*6)+"px"});
+  update()}
+ function update(){if(!stack.isConnected)return;
+  var r=cards.map(function(li){return li.getBoundingClientRect()}),n=0;
+  r.forEach(function(q,i){if(i&&q.top<innerHeight*.55)n=i});
+  cards.forEach(function(li,i){var next=r[i+1],t=next?Math.max(0,Math.min(1,(r[i].bottom-next.top)/r[i].height)):0,c=li.firstChild;
+   c.style.transform=t?"scale("+(1-.06*t).toFixed(4)+")":"";c.style.opacity=t?(1-.65*t).toFixed(3):""});
+  if(n===cur)return;cur=n;
+  dots.forEach(function(b,i){b.classList.toggle("on",i===n);b.classList.toggle("done",i<n);if(i===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  nav.style.setProperty("--p",(n/(S.length-1)).toFixed(3));now.textContent=X(S[n].t[0],S[n].t[1])}
+ function jump(i){var li=cards[i],y=stack.getBoundingClientRect().top+scrollY;
+  for(var k=0;k<i;k++)y+=cards[k].offsetHeight+parseFloat(getComputedStyle(cards[k]).marginBottom);
+  scrollTo({top:y-parseFloat(li.style.top||0),behavior:"smooth"})}
+ pkL=layout;pkU=update;
  var sec=h("section",{class:"pack",id:"package","aria-labelledby":"pkh"},[h("div",{class:"wrap"},[
   h("p",{class:"pey",text:X("منهجية العمل","How I work")}),
   h("h2",{id:"pkh",text:X("كل مرحلة بتتحرك بوضوح وهدوء","Every stage moves with clarity and calm")}),
   h("p",{class:"pks",text:X("خمس مراحل واضحة، وفي كل مرحلة تعرف إيه اللي هيحصل وإيه المطلوب منك.","Five clear stages. In each one you know what happens and what is needed from you.")}),
-  h("div",{class:"pgrid rv"},[tl,h("div",{class:"pcard"},[bar,cardC])])])]);
- go(0,false);return sec}
+  h("div",{class:"pflow"},[nav,stack])])]);
+ requestAnimationFrame(layout);if(document.fonts)document.fonts.ready.then(layout);return sec}
+var pkL=null,pkU=null;
+addEventListener("resize",function(){if(pkL)pkL()});addEventListener("scroll",function(){if(pkU)pkU()},{passive:true});
 function numbers(){function stat(n,line,src){return h("div",{class:"stt"},[h("b",{text:n,dir:"ltr"}),h("p",{text:line}),h("small",{text:src,dir:"ltr"})])}
  return h("section",{id:"numbers",class:"numbers"},[h("div",{class:"wrap"},[h("div",{class:"stats rv"},[stat("50ms",X("هو كل اللي الزائر محتاجه عشان يحكم على شكل موقعك.","is all a visitor needs to judge how your website looks."),"Lindgaard et al. \u00B7 Carleton University \u00B7 2006"),stat("+8.4%",X("تحويل أعلى في المتاجر لما سرعة الموبايل تتحسن 0.1 ثانية بس.","higher retail conversion from just a 0.1s faster mobile site."),"Deloitte \u00D7 Google \u00B7 Milliseconds Make Millions")]),h("div",{class:"ctarow rv"},[ext(CAL,"ctab",[h("span",{text:X("اطلق موقعك الآن","Create your website now")}),h("i",{"aria-hidden":"true",text:"\u2197"})])])])])}
 function blogHome(){if(!window.BlogUI)return null;var cards=BlogUI.all.slice(0,3);
