@@ -33,7 +33,7 @@ window.BlogUI={
    h("a",{class:"back",href:"#/blog",text:X("→ كل المقالات","← All articles")}),
    h("p",{class:"kick",text:T(a.kw,L)}),
    h("h1",{class:"bh",text:T(a.title,L)}),
-   h("p",{class:"bmeta",text:fmt(a.date,L)+" · "+T(a.mins,L)+" · "+X("محمد سيد","Muhammad Sayed")}),
+   h("p",{class:"bmeta",text:fmt(a.date,L)+" · "+T(a.mins,L)+" · "+X("محمد السيد","Muhammad Sayed")}),
    h("p",{class:"hook",text:T(a.hook,L)}),
    h("div",{class:"ans"},[h("strong",{text:X("الإجابة باختصار","Short answer")}),h("p",{text:T(a.answer,L)})]),
    h("div",{class:"prose"},body),
